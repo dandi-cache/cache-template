@@ -1,0 +1,13 @@
+# Installs this repository's skills into .agents/skills/ and .claude/skills/
+# (see "Skills" in AGENTS.md). Restore with `apm install --frozen`.
+name: cache-template
+version: 0.0.0
+description: Agent skills for setting up and maintaining a DANDI cache
+license: MIT
+targets:
+  - agent-skills
+  - claude
+dependencies:
+  apm:
+    - path: ./skills/setup-cache
+    - path: ./skills/dandi-s3-network-inputs

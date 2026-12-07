@@ -109,10 +109,13 @@ That is the whole point of it being there.
 These pieces document the template itself, not the generated cache — delete them in this same setup PR:
 
 - The README **How it works** section — the generated cache's README should describe only the cache itself and how to consume it.
-- The README **Repository setup** section (including its **With Claude Code** subsection).
-- `.claude/skills/setup-cache/` — this skill has no purpose once setup is done.
-- `.claude/skills/dandi-s3-network-inputs/` — only if this cache does **not** fetch inputs from the DANDI S3 bucket; keep it when input mode 3 uses that bucket.
-  If nothing remains under `.claude/`, remove the directory entirely.
+- The README **Repository setup** section (including its **Installing the skills** and **With an AI coding agent** subsections).
+- `skills/setup-cache/` and its entry in the root `apm.yml` — this skill has no purpose once setup is done.
+- `skills/dandi-s3-network-inputs/` and its entry in the root `apm.yml` — only if this cache does **not** fetch inputs from the DANDI S3 bucket; keep it when input mode 3 uses that bucket.
+- `.claude-plugin/` — the plugin marketplace publishes the template's skills, and only the template publishes it.
+- The rest of the skill packaging, depending on what is left under `skills/`.
+  If a skill remains, set `name` in the root `apm.yml` to `<cache-name>`, run `apm install`, and commit the refreshed `apm.lock.yaml`.
+  If none remains, delete `skills/`, `apm.yml`, `apm.lock.yaml`, `.github/scripts/validate_skills.py`, `.github/workflows/skills.yml` and the **Skills** section of `AGENTS.md`.
 - The `if:` line on the `Update` and `BuildAndPush` jobs, which reads `github.repository != 'dandi-cache/cache-template'`.
   It exists so the template does not run a cache's schedule or publish a cache's image, and this repository is not the template, so the condition is already true and every trigger runs.
   Deleting it is tidiness rather than a fix, and leaving it costs this cache nothing.

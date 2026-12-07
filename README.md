@@ -139,13 +139,33 @@ Future enhancements may improve the provenance tracking through this mechanism i
 
 ## Repository setup
 
-After generating a repository from this template, the full setup checklist lives in [`.claude/skills/setup-cache/SKILL.md`](.claude/skills/setup-cache/SKILL.md): filling in `cache.toml`, choosing an input mode, implementing the per-item operation against `dandi_cache_utils`, and removing the template scaffolding (this section and the **How it works** section above included).
+After generating a repository from this template, the full setup checklist lives in [`skills/setup-cache/SKILL.md`](skills/setup-cache/SKILL.md): filling in `cache.toml`, choosing an input mode, implementing the per-item operation against `dandi_cache_utils`, and removing the template scaffolding (this section and the **How it works** section above included).
 
 Setting up a cache is filling in a declaration and writing one function.
 If you find yourself writing a pipeline, a logging setup, an argument parser, or a compression step, stop: it already exists in the shared library, and the skill says where.
 
-### With Claude Code
+### Installing the skills
 
-Open a [Claude Code](https://claude.com/claude-code) session in the freshly generated repository and start from a prompt like:
+The agent skills under `skills/` are in the open [Agent Skills](https://agentskills.io) format, one versioned [APM](https://microsoft.github.io/apm/) package each, so any coding agent can use them.
+After cloning, install them where agents look for them:
+
+```bash
+pip install apm-cli
+apm install --frozen
+```
+
+This restores `.agents/skills/` and `.claude/skills/` from `apm.lock.yaml`.
+Both directories are generated and ignored by git, so no agent discovers the skills until this has run, although any agent can still read a `SKILL.md` under `skills/` directly (see "Skills" in `AGENTS.md`).
+
+To use the skills from another checkout, add this repository as a Claude Code plugin marketplace:
+
+```text
+/plugin marketplace add dandi-cache/cache-template
+/plugin install dandi-cache@cache-template
+```
+
+### With an AI coding agent
+
+Open a session with your coding agent in the freshly generated repository, install the skills as above, and start from a prompt like:
 
 > Set up this new DANDI cache using the setup-cache skill. The cache should `<describe what this cache computes, where its inputs come from, and how often it should update>`. Open the result as a single setup PR.

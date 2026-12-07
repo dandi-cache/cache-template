@@ -1,6 +1,8 @@
 # Agent instructions
 
-Setting up a new cache is the `setup-cache` skill's job, and it is more specific than this file.
+Instructions for AI coding agents working in this repository, whatever the tool (Claude Code, Codex, or others).
+
+Setting up a new cache is the `setup-cache` skill's job (`skills/setup-cache/SKILL.md`), and it is more specific than this file.
 Read it first.
 
 ## What belongs in a cache repository
@@ -20,7 +22,7 @@ Triage before patching, because a fix in the wrong place leaves every other cach
 - A defect in the shared pipeline goes to `dandi-cache-utils`, as above.
 - A defect in the CI that runs it goes to `dandi-cache-action`.
 - A defect in the *guidance* goes to `dandi-cache/cache-template`.
-  This file and the skills under `.claude/skills/` are guidance, and every cache holds a generated copy of them, so an edit here reaches this cache alone.
+  This file and the skills under `skills/` are guidance, and every cache holds a generated copy of them, so an edit here reaches this cache alone.
   Open a pull request against the template so the next cache is generated with the correction already in place.
 - Only what is genuinely specific to this cache's operation belongs in `code/update.py` or `cache.toml`.
 
@@ -30,8 +32,47 @@ A one-off mistake by whoever ran the setup is not a guidance defect, and neither
 
 Write the correction as the instruction the next reader follows, not as a story about this incident.
 Name the rule, and give just enough of the failure to show why the rule exists.
-`.claude/skills/dandi-s3-network-inputs/SKILL.md` is what that looks like after the fact, a short set of rules distilled from two pull requests of debugging.
+The template's [`dandi-s3-network-inputs` skill](https://github.com/dandi-cache/cache-template/blob/main/skills/dandi-s3-network-inputs/SKILL.md) is what that looks like after the fact, a short set of rules distilled from two pull requests of debugging.
 When a cache keeps a skill that survives setup, amend it here as well as upstream, so this repository stops repeating the mistake before the template pull request lands.
+
+## Skills
+
+- This repository's skills live under `skills/`, one directory per skill, in the open [Agent Skills](https://agentskills.io) format.
+  Each is a `SKILL.md` with `name` and `description` frontmatter, with an `apm.yml` manifest beside it.
+- Agents read installed copies from `.agents/skills/` (Codex and others) and `.claude/skills/` (Claude Code).
+  Both are generated and ignored by git.
+  A fresh clone has neither until you run `apm install --frozen` (get the tool with `pip install apm-cli`), which restores them from `apm.lock.yaml`.
+  If the install fails, report it rather than claiming the skills were loaded.
+- Without the install, any tool can still read the `SKILL.md` under `skills/` whose description matches the task and follow it.
+- When a task matches a skill's description, read its `SKILL.md` and follow it, even if automatic skill discovery did not surface it.
+- All of `.claude/` is ignored.
+  A file that must be shared from there, such as project settings, needs the ignore rule narrowed first.
+- Edit skills only under `skills/`, never the installed copies.
+  The lockfile records a hash of every installed file, so after any edit under `skills/` run `apm install` and commit the refreshed `apm.lock.yaml` with it.
+  CI fails when the two disagree.
+- In the template, `.claude-plugin/marketplace.json` also publishes the skills as the `dandi-cache` plugin of the `cache-template` marketplace, straight from `skills/`.
+  Other checkouts get them with `/plugin marketplace add dandi-cache/cache-template` and then `/plugin install dandi-cache@cache-template`.
+  The plugin carries no version of its own, so it follows the commits of the template.
+
+### Skill versions
+
+- Every skill is its own [APM](https://microsoft.github.io/apm/) package.
+  `skills/<name>/apm.yml` declares its `name` (the directory name) and `version: "MAJOR.MINOR.PATCH"`.
+  This is the only place a skill's version lives, and APM records it in `apm.lock.yaml`.
+- Whoever changes a skill's procedure bumps its `apm.yml` version in the same commit.
+  Use MINOR for a changed or added step or section, PATCH for a clarification that changes nothing a run does, and MAJOR when a cache already set up must change how it uses the skill.
+  Typo and pure wording fixes do not bump.
+- Counting starts at the first merge.
+  A new skill stays at `0.1.0` while its introducing pull request is open.
+- Each `apm.yml` also carries a one-line `description` of at most 100 characters written for people (not a copy of the `SKILL.md` description), `author`, `license`, `type: skill`, and `dependencies` only for skills its procedure requires.
+  A sibling is `{path: ../<skill>}`.
+  An external skill is `{git: <owner>/<repo>, path: <dir>, ref: <full commit SHA>}`.
+  Both go under `apm:`.
+  Keep `version`, `author` and `license` out of the `SKILL.md` frontmatter.
+  Changing this metadata alone does not bump the version, and adding or removing a dependency is a PATCH bump.
+- A new skill also needs an entry in the root `apm.yml`.
+- The skills are MIT licensed, as `skills/LICENSE` and each `apm.yml` say.
+- `.github/scripts/validate_skills.py` checks these rules, and `.github/workflows/skills.yml` runs it with `apm install --frozen` and `apm audit --ci`.
 
 ## Commits and PRs
 

@@ -1,0 +1,57 @@
+name: Skills
+
+# Checks the agent skills under skills/ against their APM manifests, the lockfile and the plugin
+# marketplace, following "Skills" in AGENTS.md. A generated cache that keeps no skill deletes this
+# workflow along with them during setup.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "skills/**"
+      - "apm.yml"
+      - "apm.lock.yaml"
+      - ".claude-plugin/**"
+      - ".github/scripts/validate_skills.py"
+      - ".github/workflows/skills.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "apm.yml"
+      - "apm.lock.yaml"
+      - ".claude-plugin/**"
+      - ".github/scripts/validate_skills.py"
+      - ".github/workflows/skills.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install APM
+        run: pip install apm-cli==0.39.3 pyyaml
+
+      - name: Validate the skill manifests and the plugin marketplace
+        run: python .github/scripts/validate_skills.py
+
+      # Fails when apm.lock.yaml no longer matches apm.yml or the files under
+      # skills/, which means `apm install` was not re-run after an edit.
+      - name: Restore the skills from the lockfile
+        run: apm install --frozen
+
+      - name: Audit the installed skills
+        run: apm audit --ci

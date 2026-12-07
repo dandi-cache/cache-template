@@ -1,0 +1,9 @@
+name: setup-cache
+version: "0.1.0"
+description: "Specialize a repository generated from cache-template into a working DANDI cache"
+author: Cody C. Baker
+license: MIT
+type: skill
+dependencies:
+  apm:
+    - path: ../dandi-s3-network-inputs

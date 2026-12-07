@@ -1,0 +1,17 @@
+{
+  "name": "cache-template",
+  "owner": {
+    "name": "DANDI Cache",
+    "url": "https://github.com/dandi-cache/cache-template"
+  },
+  "description": "Agent skills for setting up and maintaining DANDI caches.",
+  "plugins": [
+    {
+      "name": "dandi-cache",
+      "description": "The cache skills: setup-cache and dandi-s3-network-inputs.",
+      "source": "./skills",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}
