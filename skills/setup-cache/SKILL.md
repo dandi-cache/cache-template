@@ -1,12 +1,14 @@
 ---
 name: setup-cache
-description: First-time setup of a new DANDI cache repository generated from dandi-cache/cache-template. Use when asked to set up, initialize, or specialize this cache from the template — filling in cache.toml, implementing the per-item operation in update.py against dandi-cache-utils, and removing the template scaffolding.
+description: First-time setup of a new DANDI or EMBER cache repository generated from dandi-cache/cache-template. Use when asked to set up, initialize, or specialize this cache from the template — filling in cache.toml, implementing the per-item operation in update.py against dandi-cache-utils, and removing the template scaffolding.
 ---
 
 # Setting up a new DANDI cache from the template
 
 Work through all of these steps in a single setup PR.
 `<cache-name>` is the hyphenated repository name (e.g., `my-cache`); `<cache_name>` is the underscored form used for file and variable names (e.g., `my_cache`).
+The same template sets up a cache of the [EMBER archive](https://emberarchive.org) as well as of DANDI.
+If the repository lives in the `ember-cache` organization, it is an EMBER cache, and [An EMBER cache](#an-ember-cache) below says what differs.
 
 ## What you are and are not writing
 
@@ -37,6 +39,10 @@ That is the whole point of it being there.
 
 - `cache.name` — the repository name.
   The output file, the image and the file stem are all derived from it, so most caches set nothing else under `[cache]`.
+- `cache.archive` — which archive this cache describes, `"dandi"` or `"ember"`.
+  It defaults to `"dandi"`, so a DANDI cache leaves it out.
+  An EMBER cache sets `archive = "ember"`, and that is the one key that makes it one (see below).
+  Any other value fails when `cache.toml` is read.
 - `[[inputs]]` — one entry per upstream cache this one reads (see step 2).
   Only `name` is required unless the upstream publishes on a branch other than `derivatives` or under a file name that is not the underscored form of its own name.
 - `format` on each input — `lookup` if the file is one single-key object per line to be merged into one mapping (the usual shape), `records` if each line is an independent JSON value, `ids` if the lines are bare scalars.
@@ -49,6 +55,29 @@ That is the whole point of it being there.
   Not `envs/pyproject.toml`: the project name there is cosmetic, exists only so pip has something to install, and is deliberately not a placeholder.
 - Write a short description of what the cache contains and how it is derived at the top of the README.
 
+### An EMBER cache
+
+EMBER runs the DANDI archive software with its own bucket and API, and lays its bucket out the same way.
+So an EMBER cache is this same template with one key changed, and the library does the rest.
+
+- The repository lives in the `ember-cache` GitHub organization, not `dandi-cache`.
+  Generate it from `dandi-cache/cache-template` with `ember-cache` as the owner.
+- Set `archive = "ember"` under `[cache]` before anything else, with a comment saying this cache describes EMBER.
+  Everything below follows from it.
+- The library derives the organization from `cache.archive`.
+  The image becomes `ghcr.io/ember-cache/<cache-name>`, and each `[[inputs]]` entry is looked for as `https://github.com/ember-cache/<input-cache-name>.git`.
+  An input that lives in another organization needs its `url` set explicitly.
+- Regenerate `dataset_description.json` only after setting `archive`, so its links name `ember-cache` too.
+- The template's hand-written links name `dandi-cache`.
+  Change them to `ember-cache` wherever they point at this cache or its inputs: the README's raw-file, `git clone` and `datalad clone` URLs, and the `org.opencontainers.image.source` label in `containers/Dockerfile`.
+  In that Dockerfile's description label, write `EMBER Cache` for `DANDI Cache`.
+- The shared tooling stays in `dandi-cache`, and its links do not change.
+  That is the `FROM ghcr.io/dandi-cache/dandi-cache-utils` base image, the `dandi-cache/dandi-cache-action` steps in the workflows, `dandi-cache-utils` in `envs/pyproject.toml`, and the `dandi_cache` module and `dandi-cache` command.
+  The base image asks the caches of both organizations to rebuild when it is published.
+- `dandi_cache.s3` and `dandi_cache.api` read EMBER's bucket (`ember-open-data`) and API once the dataset is opened.
+  Never write the DANDI bucket name, region or API URL into `code/update.py`.
+  Use `dandi_cache.s3.BUCKET`, `REGION` and `PUBLIC_BASE_URL` where a value is needed.
+
 ## 2. Choose the input mode
 
 1. **Upstream caches.** The usual case: one or more `[[inputs]]` entries.
@@ -58,7 +87,7 @@ That is the whole point of it being there.
    Declare no `[[inputs]]` and read from `dataset.sourcedata_directory`.
 3. **First-in-chain / no input dataset.** The cache fetches its own inputs over the network at run time.
    Declare no `[[inputs]]`: there is no input dataset to pin, so no `--input` provenance is declared, and the container must be able to reach the upstream source at run time.
-   If those inputs come from the public DANDI S3 bucket, use `dandi_cache.s3` and read the `dandi-s3-network-inputs` skill before writing anything of your own.
+   If those inputs come from the archive's public S3 bucket, DANDI's or EMBER's, use `dandi_cache.s3` and read the `dandi-s3-network-inputs` skill before writing anything of your own.
 
 ## 3. Implement the operation
 
@@ -72,6 +101,7 @@ That is the whole point of it being there.
   Choosing the wrong one is a real bug, which is why the runner makes you say which.
 - **Use the library's DANDI operations rather than writing your own**: `dandi_cache.s3` (unsigned client, content-addressed blob keys, Dandiset manifests, `concurrent_map`), `dandi_cache.api` (tokenless asset resolution), and `dandi_cache.nwb` (remote HDF5 and Zarr readers, the structural walk, the NWB Inspector).
   Tab-completion on those modules lists exactly what they offer.
+  `s3` and `api` read the archive `cache.archive` names, so the same code serves an EMBER cache.
 - **A cache that rebuilds from scratch** — a derivation of its inputs with no per-item work worth resuming — uses `dandi_cache.run_full_rebuild` instead of `run_incremental_update`.
   Do not reimplement incrementality it does not need.
   `run_full_rebuild` takes no `limit`, deliberately: a limit bounds work, never output, and capping the records on the way out would delete the rest of the cache from every consumer.
@@ -111,7 +141,7 @@ These pieces document the template itself, not the generated cache — delete th
 - The README **How it works** section — the generated cache's README should describe only the cache itself and how to consume it.
 - The README **Repository setup** section (including its **Installing the skills** and **With an AI coding agent** subsections).
 - `skills/setup-cache/` and its entry in the root `apm.yml` — this skill has no purpose once setup is done.
-- `skills/dandi-s3-network-inputs/` and its entry in the root `apm.yml` — only if this cache does **not** fetch inputs from the DANDI S3 bucket; keep it when input mode 3 uses that bucket.
+- `skills/dandi-s3-network-inputs/` and its entry in the root `apm.yml` — only if this cache does **not** fetch inputs from the archive's S3 bucket; keep it when input mode 3 uses that bucket, DANDI's or EMBER's.
 - `.claude-plugin/` — the plugin marketplace publishes the template's skills, and only the template publishes it.
 - The rest of the skill packaging, depending on what is left under `skills/`.
   If a skill remains, set `name` in the root `apm.yml` to `<cache-name>`, run `apm install`, and commit the refreshed `apm.lock.yaml`.

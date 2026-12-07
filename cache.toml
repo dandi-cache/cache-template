@@ -9,9 +9,14 @@
 [cache]
 # The hyphenated repository name. Everything else is derived from it unless overridden:
 #   file_stem  -> the underscored form, so `derivatives/<file_stem>.jsonl`
-#   image      -> ghcr.io/dandi-cache/<name>
+#   image      -> ghcr.io/<organization>/<name>
 #   outputs    -> ["<file_stem>.jsonl"]
 name = "<cache-name>"
+
+# The archive this cache describes: "dandi" (the default) or "ember". It decides the bucket and API
+# that `dandi_cache.s3` and `dandi_cache.api` read, and the GitHub organization (`dandi-cache` or
+# `ember-cache`) this cache, its image and its inputs are found in. Only an EMBER cache sets it.
+# archive = "ember"
 
 # Declare every derivatives file this cache publishes. Only these reach the `dist` branch, which is
 # what keeps a `testing_`-prefixed smoke-run artifact from ever reaching consumers.
