@@ -14,6 +14,18 @@ Never write an orchestration script, a compression step, a `dataset_description.
 All of it exists already.
 If the shared pipeline is wrong or missing something, fix it in `dandi-cache-utils` so every cache gets the fix.
 
+## DANDI and EMBER caches
+
+The same template and the same shared tooling serve caches of two archives.
+`cache.archive` in `cache.toml` names which one a cache describes: `"dandi"`, the default, or `"ember"` for the [EMBER archive](https://emberarchive.org).
+`dandi-cache-utils` defines both, in `src/dandi_cache_utils/_config.py`, and any other value fails when `cache.toml` is read.
+
+A DANDI cache lives in the `dandi-cache` organization and leaves the key out.
+An EMBER cache lives in the `ember-cache` organization and sets `archive = "ember"`.
+That one key points `dandi_cache.s3` and `dandi_cache.api` at EMBER's bucket and API, and derives this cache's image, its repository URL and its inputs' URLs from `ember-cache`.
+So never write a bucket, an API URL or an organization into `code/update.py`.
+The shared tooling (`dandi-cache-utils`, its base image and `dandi-cache-action`) stays in `dandi-cache` for both.
+
 ## When a cache fails, fix it where it came from
 
 A cache that breaks at run time is usually not a bug in that cache.
