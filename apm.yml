@@ -3,6 +3,7 @@
 name: cache-template
 version: 0.0.0
 description: Agent skills for setting up and maintaining a DANDI cache
+license: MIT
 targets:
   - agent-skills
   - claude

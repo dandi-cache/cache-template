@@ -64,13 +64,14 @@ When a cache keeps a skill that survives setup, amend it here as well as upstrea
   Typo and pure wording fixes do not bump.
 - Counting starts at the first merge.
   A new skill stays at `0.1.0` while its introducing pull request is open.
-- Each `apm.yml` also carries a one-line `description` of at most 100 characters written for people (not a copy of the `SKILL.md` description), `author`, `type: skill`, and `dependencies` only for skills its procedure requires.
+- Each `apm.yml` also carries a one-line `description` of at most 100 characters written for people (not a copy of the `SKILL.md` description), `author`, `license`, `type: skill`, and `dependencies` only for skills its procedure requires.
   A sibling is `{path: ../<skill>}`.
   An external skill is `{git: <owner>/<repo>, path: <dir>, ref: <full commit SHA>}`.
   Both go under `apm:`.
-  Keep `version` and `author` out of the `SKILL.md` frontmatter.
+  Keep `version`, `author` and `license` out of the `SKILL.md` frontmatter.
   Changing this metadata alone does not bump the version, and adding or removing a dependency is a PATCH bump.
 - A new skill also needs an entry in the root `apm.yml`.
+- The skills are MIT licensed, as `skills/LICENSE` and each `apm.yml` say.
 - `.github/scripts/validate_skills.py` checks these rules, and `.github/workflows/skills.yml` runs it with `apm install --frozen` and `apm audit --ci`.
 
 ## Commits and PRs

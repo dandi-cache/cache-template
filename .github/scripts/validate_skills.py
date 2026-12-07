@@ -41,10 +41,9 @@ def _check_skill(skill_directory: pathlib.Path, /) -> list[str]:
         errors.append("apm.yml description must be one line of at most 100 characters")
     elif description.strip() == str(frontmatter.get("description", "")).strip():
         errors.append("apm.yml description must not copy the SKILL.md description")
-    if not isinstance(manifest.get("author"), str) or not manifest["author"].strip():
-        errors.append("apm.yml author must be a non-empty string")
-    if "license" in manifest and (not isinstance(manifest["license"], str) or not manifest["license"].strip()):
-        errors.append("apm.yml license must be a non-empty string when given")
+    for field in ("author", "license"):
+        if not isinstance(manifest.get(field), str) or not manifest[field].strip():
+            errors.append(f"apm.yml {field} must be a non-empty string")
     if manifest.get("type") != "skill":
         errors.append("apm.yml type must be skill")
     for dependency in (manifest.get("dependencies") or {}).get("apm") or []:
