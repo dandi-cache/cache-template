@@ -20,4 +20,8 @@ dependencies = [
 [project.optional-dependencies]
 # Only for running outside the container: inside it, the library comes from the base image, and
 # installing it again from git would silently replace the version that image was built with.
-local = ["dandi-cache-utils @ git+https://github.com/dandi-cache/dandi-cache-utils.git"]
+#
+# The extras are the ones the base image installs. Without them a local run cannot import
+# `dandi_cache.s3` or `dandi_cache.api`, which need boto3 and dandi. A cache built `FROM` the
+# `:nwb` tag asks for `[all]` instead, which adds the NWB reading stack.
+local = ["dandi-cache-utils[s3,archive] @ git+https://github.com/dandi-cache/dandi-cache-utils.git"]

@@ -18,6 +18,8 @@
 # TODO: pin a release (`:0.1.0`) rather than `:latest` if this cache should hold its orchestration
 # still, and use `:nwb` instead if it streams remote NWB files — that tag already carries h5py,
 # zarr, pynwb, hdmf-zarr, remfile, s3fs and the NWB Inspector.
+# On `:nwb`, also change the `local` extra in `envs/pyproject.toml` to `dandi-cache-utils[all]`, so
+# a local run has the same stack as the image.
 FROM ghcr.io/dandi-cache/dandi-cache-utils:latest
 
 # The source label associates the image on the GitHub Container Registry with this repository.
