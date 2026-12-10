@@ -143,6 +143,9 @@ These pieces document the template itself, not the generated cache — delete th
 - `skills/setup-cache/` and its entry in the root `apm.yml` — this skill has no purpose once setup is done.
 - `skills/dandi-s3-network-inputs/` and its entry in the root `apm.yml` — only if this cache does **not** fetch inputs from the archive's S3 bucket; keep it when input mode 3 uses that bucket, DANDI's or EMBER's.
 - `.claude-plugin/` — the plugin marketplace publishes the template's skills, and only the template publishes it.
+- The opening paragraph of `AGENTS.md`, which sends every agent to read `skills/setup-cache/SKILL.md` first.
+  Replace it with a line saying the cache has been set up, linking this skill in [`cache-template`](https://github.com/dandi-cache/cache-template).
+  Left as it is, it points every later agent at a file this step deletes.
 - The rest of the skill packaging, depending on what is left under `skills/`.
   If a skill remains, set `name` in the root `apm.yml` to `<cache-name>`, run `apm install`, and commit the refreshed `apm.lock.yaml`.
   If none remains, delete `skills/`, `apm.yml`, `apm.lock.yaml`, `.github/scripts/validate_skills.py`, `.github/workflows/skills.yml` and the **Skills** section of `AGENTS.md`.
