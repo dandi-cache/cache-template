@@ -26,7 +26,7 @@ dependencies:
   declared_license: MIT
 - repo_url: _local/setup-cache
   name: setup-cache
-  version: 0.4.0
+  version: 0.5.0
   package_type: hybrid
   deployed_files:
   - .agents/skills/setup-cache
@@ -36,13 +36,13 @@ dependencies:
   - .claude/skills/setup-cache/SKILL.md
   - .claude/skills/setup-cache/apm.yml
   deployed_file_hashes:
-    .agents/skills/setup-cache/SKILL.md: sha256:8f6926719cad1f716fb833f44eecbd39c906217ccf2711f934f0ea17452bfc1b
-    .agents/skills/setup-cache/apm.yml: sha256:32fc5e646a6fa21697eec477cfbd2748bc0aecb79c941d972becc71c7bf110bd
-    .claude/skills/setup-cache/SKILL.md: sha256:8f6926719cad1f716fb833f44eecbd39c906217ccf2711f934f0ea17452bfc1b
-    .claude/skills/setup-cache/apm.yml: sha256:32fc5e646a6fa21697eec477cfbd2748bc0aecb79c941d972becc71c7bf110bd
+    .agents/skills/setup-cache/SKILL.md: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
+    .agents/skills/setup-cache/apm.yml: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
+    .claude/skills/setup-cache/SKILL.md: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
+    .claude/skills/setup-cache/apm.yml: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
   source: local
   local_path: ./skills/setup-cache
-  content_hash: sha256:a99e7222bdb2e78a9519f67ccc82f472849afbef637a838106de69ad3c77af7d
+  content_hash: sha256:764736e69de33e57f0ccf2d58f206d971272168968501d4b0a2d6b164217d0b5
   declared_license: MIT
 deployments:
 - kind: project-relative
@@ -89,7 +89,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:8f6926719cad1f716fb833f44eecbd39c906217ccf2711f934f0ea17452bfc1b
+  content_hash: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/setup-cache/apm.yml
@@ -98,7 +98,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:32fc5e646a6fa21697eec477cfbd2748bc0aecb79c941d972becc71c7bf110bd
+  content_hash: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
 - kind: project-relative
   target: claude
   value: .claude/skills/dandi-s3-network-inputs
@@ -143,7 +143,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:8f6926719cad1f716fb833f44eecbd39c906217ccf2711f934f0ea17452bfc1b
+  content_hash: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
 - kind: project-relative
   target: claude
   value: .claude/skills/setup-cache/apm.yml
@@ -152,4 +152,4 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:32fc5e646a6fa21697eec477cfbd2748bc0aecb79c941d972becc71c7bf110bd
+  content_hash: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
