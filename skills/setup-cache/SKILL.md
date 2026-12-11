@@ -42,6 +42,7 @@ That is the whole point of it being there.
 - `cache.archive` — which archive this cache describes, `"dandi"` or `"ember"`.
   It defaults to `"dandi"`, so a DANDI cache leaves it out.
   An EMBER cache sets `archive = "ember"`, and that is the one key that makes it one (see below).
+  `"ember-sandbox"`, EMBER's sandbox of test data, is accepted too, but only as the exception the EMBER section describes.
   Any other value fails when `cache.toml` is read.
 - `[[inputs]]` — one entry per upstream cache this one reads (see step 2).
   Only `name` is required unless the upstream publishes on a branch other than `derivatives` or under a file name that is not the underscored form of its own name.
@@ -64,6 +65,9 @@ So an EMBER cache is this same template with one key changed, and the library do
   Generate it from `dandi-cache/cache-template` with `ember-cache` as the owner.
 - Set `archive = "ember"` under `[cache]` before anything else, with a comment saying this cache describes EMBER.
   Everything below follows from it.
+- Describe production EMBER from the first run, and never choose `"ember-sandbox"` yourself or ask whether to.
+  The sandbox is only for a cache whose output is unusually delicate or consequential, such as one another team's dashboard reads, and only when whoever asked for the cache asks for it.
+  Such a cache sets `archive = "ember-sandbox"` with a comment saying why, and an issue in its repository for the later move to `"ember"`, which is that one key.
 - The library derives the organization from `cache.archive`.
   The image becomes `ghcr.io/ember-cache/<cache-name>`, and each `[[inputs]]` entry is looked for as `https://github.com/ember-cache/<input-cache-name>.git`.
   An input that lives in another organization needs its `url` set explicitly.

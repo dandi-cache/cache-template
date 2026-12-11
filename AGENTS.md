@@ -19,6 +19,8 @@ If the shared pipeline is wrong or missing something, fix it in `dandi-cache-uti
 The same template and the same shared tooling serve caches of two archives.
 `cache.archive` in `cache.toml` names which one a cache describes: `"dandi"`, the default, or `"ember"` for the [EMBER archive](https://emberarchive.org).
 `dandi-cache-utils` defines both, in `src/dandi_cache_utils/_config.py`, and any other value fails when `cache.toml` is read.
+It also defines `"ember-sandbox"`, EMBER's sandbox of test data, as an exception.
+A cache describes production from its first run, and only one whose output is unusually delicate or consequential starts on the sandbox, when whoever asked for it asks.
 
 A DANDI cache lives in the `dandi-cache` organization and leaves the key out.
 An EMBER cache lives in the `ember-cache` organization and sets `archive = "ember"`.
