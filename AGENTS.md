@@ -10,8 +10,10 @@ Read it first.
 A cache holds four things: `cache.toml` (what it is), `code/update.py` (what it does, per item), `envs/pyproject.toml` (its own dependencies) and a schedule.
 Everything else arrives from [`dandi-cache-utils`](https://github.com/dandi-cache/dandi-cache-utils) through the base image and from [`dandi-cache-action`](https://github.com/dandi-cache/dandi-cache-action) through the workflows.
 
-Never write an orchestration script, a compression step, a `dataset_description.json`, argument parsing, logging setup, an incremental frontier, a batch cap or testing-mode file switching in a cache.
+Never write an orchestration script, a compression step, a hand-written `dataset_description.json`, argument parsing, logging setup, an incremental frontier, a batch cap or testing-mode file switching in a cache.
 All of it exists already.
+The committed `dataset_description.json` is generated from `cache.toml`'s `[description]` with `dandi-cache dataset-description --declared --output dataset_description.json`.
+The image build fails when the two disagree, so edit `cache.toml` and regenerate the file, never edit it by hand.
 If the shared pipeline is wrong or missing something, fix it in `dandi-cache-utils` so every cache gets the fix.
 
 ## DANDI and EMBER caches

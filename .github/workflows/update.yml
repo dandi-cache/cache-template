@@ -9,8 +9,11 @@ permissions:
   packages: read
 
 on:
-  schedule:
-    - cron: "0 0 * * *"  # TODO: set this cache's schedule.
+  # Off until setup is done. Enabled here, a cache generated from the template ran its schedule on
+  # the placeholder `cache.toml` and mailed the failure every night until its setup pull request
+  # merged. The setup-cache skill's last step uncomments it and sets this cache's cron.
+  # schedule:
+  #   - cron: "TODO"
   workflow_dispatch:
     inputs:
       testing:
@@ -33,9 +36,10 @@ concurrency:
 
 jobs:
   Update:
-    # Never in the template itself, where the schedule above would run a real update every night
-    # against `<cache-name>` and mail the failure. A generated cache is not this repository, so the
-    # condition is true there and the job runs; leaving the line in costs that cache nothing.
+    # Never in the template itself, where a dispatch, or a schedule enabled by mistake, would run a
+    # real update against `<cache-name>` and mail the failure. A generated cache is not this
+    # repository, so the condition is true there and the job runs. It does not hold back a generated
+    # cache that is not set up yet, which is why the schedule above ships commented out.
     if: github.repository != 'dandi-cache/cache-template'
     runs-on: ubuntu-latest
     permissions:

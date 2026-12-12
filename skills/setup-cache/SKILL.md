@@ -52,7 +52,8 @@ That is the whole point of it being there.
   Every key has a default, so filling in the authors is usually the whole job; `dandi-cache dataset-description cache.toml` prints the result.
   Regenerate the repository's copy once this section is filled in, since the template's still names `<cache-name>`:
   `dandi-cache dataset-description --declared --output dataset_description.json`.
-- Replace every remaining `<cache-name>` / `<cache_name>` occurrence (README, `code/`, `containers/`), and resolve every `TODO`: the schedule in `.github/workflows/update.yml`, and the notification recipients if they should differ from the default.
+- Replace every remaining `<cache-name>` / `<cache_name>` occurrence (README, `code/`, `containers/`), and resolve every `TODO`, such as the notification recipients if they should differ from the default.
+  The one exception is the schedule in `.github/workflows/update.yml`, which step 6 turns on last.
   Not `envs/pyproject.toml`: the project name there is cosmetic, exists only so pip has something to install, and is deliberately not a placeholder.
 - Write a short description of what the cache contains and how it is derived at the top of the README.
 
@@ -154,5 +155,17 @@ These pieces document the template itself, not the generated cache — delete th
   If a skill remains, set `name` in the root `apm.yml` to `<cache-name>`, run `apm install`, and commit the refreshed `apm.lock.yaml`.
   If none remains, delete `skills/`, `apm.yml`, `apm.lock.yaml`, `.github/scripts/validate_skills.py`, `.github/workflows/skills.yml` and the **Skills** section of `AGENTS.md`.
 - The `if:` line on the `Update` and `BuildAndPush` jobs, which reads `github.repository != 'dandi-cache/cache-template'`.
-  It exists so the template does not run a cache's schedule or publish a cache's image, and this repository is not the template, so the condition is already true and every trigger runs.
+  It exists so the template does not run a cache's update or publish a cache's image, and this repository is not the template, so the condition is already true and every trigger runs.
   Deleting it is tidiness rather than a fix, and leaving it costs this cache nothing.
+
+## 6. Turn on the schedule
+
+Do this last, after every step above and the testing dispatch in step 4 have passed.
+The template ships the `schedule:` in `.github/workflows/update.yml` commented out, because its `if:` guard holds back only the template itself.
+A generated cache that shipped with the schedule on ran its update every night against the placeholder `cache.toml` and mailed the failure, until its setup pull request merged.
+
+- Uncomment the `schedule:` block and replace `TODO` with this cache's cron, in UTC.
+  Pick the interval from how often its inputs change and how long one run takes.
+  Pick a minute off the top of the hour, where GitHub delays schedules most, for example `"23 */6 * * *"`.
+- Replace the comment above it, which describes the template, with one line saying why this interval.
+- GitHub runs a schedule only from the default branch, so it starts when this pull request merges.
