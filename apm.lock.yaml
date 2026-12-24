@@ -6,7 +6,7 @@ manifest_targets:
 dependencies:
 - repo_url: _local/dandi-s3-network-inputs
   name: dandi-s3-network-inputs
-  version: 0.1.0
+  version: 0.1.1
   package_type: hybrid
   deployed_files:
   - .agents/skills/dandi-s3-network-inputs
@@ -16,17 +16,17 @@ dependencies:
   - .claude/skills/dandi-s3-network-inputs/SKILL.md
   - .claude/skills/dandi-s3-network-inputs/apm.yml
   deployed_file_hashes:
-    .agents/skills/dandi-s3-network-inputs/SKILL.md: sha256:0e5b088cb5b8413a4cce574082c89bd6ebecf2a8c5d28fd6a444e7bf6d4a773d
-    .agents/skills/dandi-s3-network-inputs/apm.yml: sha256:450296a4bbb8e728a91748f2698a89526f9ad726bafd2c264d6423cf275d15a1
-    .claude/skills/dandi-s3-network-inputs/SKILL.md: sha256:0e5b088cb5b8413a4cce574082c89bd6ebecf2a8c5d28fd6a444e7bf6d4a773d
-    .claude/skills/dandi-s3-network-inputs/apm.yml: sha256:450296a4bbb8e728a91748f2698a89526f9ad726bafd2c264d6423cf275d15a1
+    .agents/skills/dandi-s3-network-inputs/SKILL.md: sha256:7ea353d786151347d47dcdc02e10c2b6200ee0318280281adc31ed42c6bc4dc4
+    .agents/skills/dandi-s3-network-inputs/apm.yml: sha256:9c9df1c7188f11b59bdac00177e622dcdd02648f86bc4be5da86dbcda9f1f43e
+    .claude/skills/dandi-s3-network-inputs/SKILL.md: sha256:7ea353d786151347d47dcdc02e10c2b6200ee0318280281adc31ed42c6bc4dc4
+    .claude/skills/dandi-s3-network-inputs/apm.yml: sha256:9c9df1c7188f11b59bdac00177e622dcdd02648f86bc4be5da86dbcda9f1f43e
   source: local
   local_path: ./skills/dandi-s3-network-inputs
-  content_hash: sha256:0c3231e22dc4c0883fdb9924c8bcf896ef38e77d44129047592bcf9ca1b29306
+  content_hash: sha256:9c6c106f892b09c8bac41ac0f90c4ca1ee7edbd9cf7ad5be9c908583cdd08137
   declared_license: MIT
 - repo_url: _local/setup-cache
   name: setup-cache
-  version: 0.5.0
+  version: 0.6.0
   package_type: hybrid
   deployed_files:
   - .agents/skills/setup-cache
@@ -36,13 +36,13 @@ dependencies:
   - .claude/skills/setup-cache/SKILL.md
   - .claude/skills/setup-cache/apm.yml
   deployed_file_hashes:
-    .agents/skills/setup-cache/SKILL.md: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
-    .agents/skills/setup-cache/apm.yml: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
-    .claude/skills/setup-cache/SKILL.md: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
-    .claude/skills/setup-cache/apm.yml: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
+    .agents/skills/setup-cache/SKILL.md: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+    .agents/skills/setup-cache/apm.yml: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c
+    .claude/skills/setup-cache/SKILL.md: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+    .claude/skills/setup-cache/apm.yml: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c
   source: local
   local_path: ./skills/setup-cache
-  content_hash: sha256:764736e69de33e57f0ccf2d58f206d971272168968501d4b0a2d6b164217d0b5
+  content_hash: sha256:c0c0732b508a1990b7ba8bc16f375215eca281b833872ae63301ea58d36e81ed
   declared_license: MIT
 deployments:
 - kind: project-relative
@@ -62,7 +62,7 @@ deployments:
   owners:
   - ./skills/dandi-s3-network-inputs
   active_owner: ./skills/dandi-s3-network-inputs
-  content_hash: sha256:0e5b088cb5b8413a4cce574082c89bd6ebecf2a8c5d28fd6a444e7bf6d4a773d
+  content_hash: sha256:7ea353d786151347d47dcdc02e10c2b6200ee0318280281adc31ed42c6bc4dc4
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/dandi-s3-network-inputs/apm.yml
@@ -71,7 +71,7 @@ deployments:
   owners:
   - ./skills/dandi-s3-network-inputs
   active_owner: ./skills/dandi-s3-network-inputs
-  content_hash: sha256:450296a4bbb8e728a91748f2698a89526f9ad726bafd2c264d6423cf275d15a1
+  content_hash: sha256:9c9df1c7188f11b59bdac00177e622dcdd02648f86bc4be5da86dbcda9f1f43e
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/setup-cache
@@ -89,7 +89,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
+  content_hash: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/setup-cache/apm.yml
@@ -98,7 +98,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
+  content_hash: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c
 - kind: project-relative
   target: claude
   value: .claude/skills/dandi-s3-network-inputs
@@ -116,7 +116,7 @@ deployments:
   owners:
   - ./skills/dandi-s3-network-inputs
   active_owner: ./skills/dandi-s3-network-inputs
-  content_hash: sha256:0e5b088cb5b8413a4cce574082c89bd6ebecf2a8c5d28fd6a444e7bf6d4a773d
+  content_hash: sha256:7ea353d786151347d47dcdc02e10c2b6200ee0318280281adc31ed42c6bc4dc4
 - kind: project-relative
   target: claude
   value: .claude/skills/dandi-s3-network-inputs/apm.yml
@@ -125,7 +125,7 @@ deployments:
   owners:
   - ./skills/dandi-s3-network-inputs
   active_owner: ./skills/dandi-s3-network-inputs
-  content_hash: sha256:450296a4bbb8e728a91748f2698a89526f9ad726bafd2c264d6423cf275d15a1
+  content_hash: sha256:9c9df1c7188f11b59bdac00177e622dcdd02648f86bc4be5da86dbcda9f1f43e
 - kind: project-relative
   target: claude
   value: .claude/skills/setup-cache
@@ -143,7 +143,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:2e21be1bf913e3c61ede694bde2f0c4317e0e72f4e78eeeadffb444b4f4dc5f0
+  content_hash: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
 - kind: project-relative
   target: claude
   value: .claude/skills/setup-cache/apm.yml
@@ -152,4 +152,4 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:d00dfc03a1d9db8fa1ba7195cf23eb929b333d1baa7f65ca2f0b65d1dafe3df3
+  content_hash: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c

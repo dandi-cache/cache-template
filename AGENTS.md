@@ -26,7 +26,7 @@ A cache describes production from its first run, and only one whose output is un
 
 A DANDI cache lives in the `dandi-cache` organization and leaves the key out.
 An EMBER cache lives in the `ember-cache` organization and sets `archive = "ember"`.
-That one key points `dandi_cache.s3` and `dandi_cache.api` at EMBER's bucket and API, and derives this cache's image, its repository URL and its inputs' URLs from `ember-cache`.
+That one key points `dandi_cache_utils.s3` and `dandi_cache_utils.api` at EMBER's bucket and API, and derives this cache's image, its repository URL and its inputs' URLs from `ember-cache`.
 So never write a bucket, an API URL or an organization into `code/update.py`.
 The shared tooling (`dandi-cache-utils`, its base image and `dandi-cache-action`) stays in `dandi-cache` for both.
 
@@ -105,6 +105,10 @@ When a cache keeps a skill that survives setup, amend it here as well as upstrea
 - Always add new imports at the top of the file.
   The only exception is a local import that avoids a circular dependency.
 - For external dependencies, use the full module import style (`import xyz; xyz.abc`) rather than `from xyz import abc`.
+  Do not rename the module with `as` either.
+  Write `import dandi_cache_utils`, not `import dandi_cache_utils as dandi_cache`.
+- Define functions at module level, not inside another function, whenever possible.
+  Pass what they need as arguments, and bind those with `functools.partial` for a caller that passes fewer, such as `run_incremental_update`.
 - Prefer assigning return values to named locals before `return` when it improves readability and debugger breakpoint placement.
 - Avoid excessive em-dashes, colons, and semicolons in written text such as documentation.
   Prefer breaking into separate, shorter sentences instead.
@@ -129,3 +133,36 @@ If a cache does grow tests:
 
 - Locally: `uv run --project envs --extra local python code/update.py --testing`.
 - Then through the real pipeline: dispatch `Update` with `testing: true` and confirm it writes `derivatives/testing_<cache_name>.jsonl` and leaves the real cache untouched.
+- Once the cache has published, spot check random entries of it, as below.
+
+### Spot checking published entries
+
+One function in `code/update.py` answers for a single asset, so any published entry can be computed again and compared.
+Clone the `derivatives` branch as the README's "Repeated use" section shows, start `uv run --project ../envs --extra local python` from `code/`, and run this:
+
+```python
+import json
+import random
+
+import dandi_cache_utils
+import update
+
+dataset = dandi_cache_utils.CacheDataset.open("<path to the clone>")
+recorded = dataset.read_output_lookup()
+upstream = dataset.read_input()
+for content_id in random.sample(sorted(recorded), k=min(5, len(recorded))):
+    try:
+        computed = json.loads(json.dumps(update.compute_value(content_id, upstream=upstream)))
+    except Exception as error:
+        computed = repr(error)
+    matches = computed == recorded[content_id]
+    print(content_id, "matches" if matches else f"recorded {recorded[content_id]!r}, computed {computed!r}")
+```
+
+- It writes nothing.
+- Open the dataset before calling the function.
+  That is what points `dandi_cache_utils.s3` and `dandi_cache_utils.api` at the archive `cache.toml` names.
+- `read_input` reads the upstream cache from the clone's `sourcedata/`, so check it out first with `git submodule update --init sourcedata/<input-cache-name>`.
+  A cache whose function takes no upstream values leaves out both that line and the argument.
+- Compare the JSON form, as the snippet does, because a tuple is recorded as a list.
+- A failure that the `on_failure` policy wrote into the cache raises here, so it shows as the error beside the recorded value.
