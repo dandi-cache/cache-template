@@ -166,3 +166,5 @@ for content_id in random.sample(sorted(recorded), k=min(5, len(recorded))):
   A cache whose function takes no upstream values leaves out both that line and the argument.
 - Compare the JSON form, as the snippet does, because a tuple is recorded as a list.
 - A failure that the `on_failure` policy wrote into the cache raises here, so it shows as the error beside the recorded value.
+- A mismatch is not always a wrong entry.
+  The upstream value may have changed or disappeared since the entry was recorded, and a function that now returns `NOTHING` shows as a `TypeError` about JSON.

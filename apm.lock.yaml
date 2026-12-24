@@ -36,13 +36,13 @@ dependencies:
   - .claude/skills/setup-cache/SKILL.md
   - .claude/skills/setup-cache/apm.yml
   deployed_file_hashes:
-    .agents/skills/setup-cache/SKILL.md: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+    .agents/skills/setup-cache/SKILL.md: sha256:f555a0c339d0b42ca7f55e2687a42dd164a4cdd3443ce93ff99981e11472a912
     .agents/skills/setup-cache/apm.yml: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c
-    .claude/skills/setup-cache/SKILL.md: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+    .claude/skills/setup-cache/SKILL.md: sha256:f555a0c339d0b42ca7f55e2687a42dd164a4cdd3443ce93ff99981e11472a912
     .claude/skills/setup-cache/apm.yml: sha256:eeb8d043d9b61e44f89ed82cd7feaeba1782e95adecf65183b085600b86b5b0c
   source: local
   local_path: ./skills/setup-cache
-  content_hash: sha256:c0c0732b508a1990b7ba8bc16f375215eca281b833872ae63301ea58d36e81ed
+  content_hash: sha256:28ba4475064058633f0f8866922fed4f7cb906c3d8cf562ac5dc8ed560079638
   declared_license: MIT
 deployments:
 - kind: project-relative
@@ -89,7 +89,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+  content_hash: sha256:f555a0c339d0b42ca7f55e2687a42dd164a4cdd3443ce93ff99981e11472a912
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/setup-cache/apm.yml
@@ -143,7 +143,7 @@ deployments:
   owners:
   - ./skills/setup-cache
   active_owner: ./skills/setup-cache
-  content_hash: sha256:7d5fb6be0b28ab73f3cb9cbd33d2d0263e9a1ea14d5b89bbd9c959b59e6e1017
+  content_hash: sha256:f555a0c339d0b42ca7f55e2687a42dd164a4cdd3443ce93ff99981e11472a912
 - kind: project-relative
   target: claude
   value: .claude/skills/setup-cache/apm.yml

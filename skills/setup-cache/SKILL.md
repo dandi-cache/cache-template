@@ -104,9 +104,11 @@ Fill in the one-asset function, `process` and the candidate list.
   Raise to fail the asset, and return `dandi_cache_utils.NOTHING` to record nothing for it without counting a failure.
   It uses neither `item` nor the dataset and writes nothing, so anyone can call it by hand to check one published entry.
   Put its name and arguments into the snippet under "Spot checking published entries" in `AGENTS.md`, which stays in the cache after this skill is deleted.
+  Adapt the snippet's reads and comparison to this cache too, such as `read_input("<name>")` for each of several inputs, or `read_output_ids()` for an output of bare IDs.
 - **`process(key, item)` adapts that function to the batch.** It sets `item.stage` before each phase so a failure is routed to the right error log, adds whatever else that log should name to `item.context`, and returns the one-asset function's result.
-  Work that needs an error log of its own, such as resolving a path to a URL, may stay in `process` before that call.
-  Pass its result to the one-asset function as a keyword argument.
+  Work that needs an error log of its own, such as resolving a path to a URL, may stay a separate call in `process` before that one.
+  Write it as a module-level function too, without `item`, and pass its result to the one-asset function as a keyword argument.
+  Add the same call to the snippet in `AGENTS.md`, and create there any client or resolver the batch shares.
 - **Keep functions at module level** whenever possible, not inside `main` or another function.
   Bind the upstream data they need with `functools.partial`, as `main` does for `process`.
   A cache with no upstream data drops the `upstream` argument and passes `process=process`.
@@ -156,7 +158,6 @@ Fill in the one-asset function, `process` and the candidate list.
   There is no published clone yet, so open the repository root (`..`) and pass any upstream values by hand.
   A batch that completes shows only that nothing raised, not that the values are right.
 - Then through the real pipeline: manually dispatch the `Update` workflow with `testing: true` and confirm it completes, writes `derivatives/testing_<cache_name>.jsonl`, and leaves `derivatives/<cache_name>.jsonl` untouched.
-- Once the cache has published for real, run that spot check on random entries of it.
 - When triaging a failed `Update` run that died at a push, check `git ls-remote origin derivatives dist` first: if `derivatives` already holds the run's commit, nothing was lost and the next scheduled run republishes `dist`.
   The shared pipeline retries transient push and `docker pull` failures on its own; that is pipeline infrastructure, not this cache's concern.
 
@@ -190,3 +191,4 @@ A generated cache that shipped with the schedule on ran its update every night a
   Pick a minute off the top of the hour, where GitHub delays schedules most, for example `"23 */6 * * *"`.
 - Replace the comment above it, which describes the template, with one line saying why this interval.
 - GitHub runs a schedule only from the default branch, so it starts when this pull request merges.
+- After the merge, once the first scheduled run has published, spot check random entries as `AGENTS.md` describes.
