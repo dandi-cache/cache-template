@@ -1,6 +1,6 @@
 name: dandi-s3-network-inputs
-version: "0.1.0"
-description: "Read the public DANDI S3 bucket from a cache's update code through dandi_cache.s3"
+version: "0.1.1"
+description: "Read the public DANDI S3 bucket from a cache's update code through dandi_cache_utils.s3"
 author: Cody C. Baker
 license: MIT
 type: skill

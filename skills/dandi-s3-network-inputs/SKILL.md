@@ -1,24 +1,24 @@
 ---
 name: dandi-s3-network-inputs
-description: How to read the public DANDI S3 bucket from a cache's update code, and the hard-won lessons behind the shared dandi_cache.s3 module. Use when implementing, debugging, or speeding up code in update.py that lists or downloads objects from the DANDI archive bucket — especially with boto3/botocore, a ThreadPoolExecutor, or manifest parsing.
+description: How to read the public DANDI S3 bucket from a cache's update code, and the hard-won lessons behind the shared dandi_cache_utils.s3 module. Use when implementing, debugging, or speeding up code in update.py that lists or downloads objects from the DANDI archive bucket — especially with boto3/botocore, a ThreadPoolExecutor, or manifest parsing.
 ---
 
 # Fetching inputs from the public DANDI S3 bucket
 
 Lessons earned while debugging and speeding up [dandi-cache/content-id-to-dandiset-paths](https://github.com/dandi-cache/content-id-to-dandiset-paths) (its PRs #9 and #10), for any first-in-chain cache whose `update.py` pulls its own inputs from the public DANDI S3 bucket at run time.
 
-**They are already implemented.** `dandi_cache.s3` is the shared module every such cache uses, and it is where these lessons live now.
+**They are already implemented.** `dandi_cache_utils.s3` is the shared module every such cache uses, and it is where these lessons live now.
 Reach for it before writing any boto3 of your own; the rest of this skill explains what it is doing on your behalf, so that you can tell when you are about to step outside it.
 
 ```python
-import dandi_cache_utils as dandi_cache
+import dandi_cache_utils
 
-client = dandi_cache.s3.anonymous_client(max_pool_connections=16)
+client = dandi_cache_utils.s3.anonymous_client(max_pool_connections=16)
 
-metadata = dandi_cache.s3.dandiset_metadata(client, "000003")          # draft dandiset.jsonld
-raw = dandi_cache.s3.get_object_bytes(client, dandi_cache.s3.blob_key(content_id))
-exists = dandi_cache.s3.object_exists(client, dandi_cache.s3.blob_key(content_id))
-results = dandi_cache.s3.concurrent_map(fetch_one, dandiset_ids, max_workers=16)
+metadata = dandi_cache_utils.s3.dandiset_metadata(client, "000003")          # draft dandiset.jsonld
+raw = dandi_cache_utils.s3.get_object_bytes(client, dandi_cache_utils.s3.blob_key(content_id))
+exists = dandi_cache_utils.s3.object_exists(client, dandi_cache_utils.s3.blob_key(content_id))
+results = dandi_cache_utils.s3.concurrent_map(fetch_one, dandiset_ids, max_workers=16)
 ```
 
 ## Listed does not mean readable
@@ -44,5 +44,5 @@ Wherever the source offers both formats, take the JSON: the DANDI archive publis
 
 ## If you need something the module does not have
 
-Add it to `dandi_cache.s3` in [`dandi-cache-utils`](https://github.com/dandi-cache/dandi-cache-utils) rather than to this cache.
+Add it to `dandi_cache_utils.s3` in [`dandi-cache-utils`](https://github.com/dandi-cache/dandi-cache-utils) rather than to this cache.
 Every cache that reads the archive hits the same three problems above, and a private copy here is the duplication the shared library exists to end.

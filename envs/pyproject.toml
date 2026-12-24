@@ -22,6 +22,6 @@ dependencies = [
 # installing it again from git would silently replace the version that image was built with.
 #
 # The extras are the ones the base image installs. Without them a local run cannot import
-# `dandi_cache.s3` or `dandi_cache.api`, which need boto3 and dandi. A cache built `FROM` the
-# `:nwb` tag asks for `[all]` instead, which adds the NWB reading stack.
+# `dandi_cache_utils.s3` or `dandi_cache_utils.api`, which need boto3 and dandi. A cache built
+# `FROM` the `:nwb` tag asks for `[all]` instead, which adds the NWB reading stack.
 local = ["dandi-cache-utils[s3,archive] @ git+https://github.com/dandi-cache/dandi-cache-utils.git"]
