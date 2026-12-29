@@ -14,8 +14,9 @@
 name = "<cache-name>"
 
 # The archive this cache describes: "dandi" (the default) or "ember". It decides the bucket and API
-# that `dandi_cache.s3` and `dandi_cache.api` read, and the GitHub organization (`dandi-cache` or
-# `ember-cache`) this cache, its image and its inputs are found in. Only an EMBER cache sets it.
+# that `dandi_cache_utils.s3` and `dandi_cache_utils.api` read, and the GitHub organization
+# (`dandi-cache` or `ember-cache`) this cache, its image and its inputs are found in. Only an EMBER
+# cache sets it.
 # "ember-sandbox", EMBER's test data, is an exception for an unusually delicate cache, used only when
 # whoever asked for the cache asks for it.
 # archive = "ember"
